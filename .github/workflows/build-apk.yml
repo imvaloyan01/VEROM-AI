@@ -11,6 +11,9 @@ jobs:
         run: unzip -o VEROM_AI_Android_Hybrid_Starter.zip
       - name: Pakai server di HP
         run: sed -i 's#10.0.2.2#127.0.0.1#' android/app/build.gradle.kts
+      - name: Pemutar video
+        run: |
+          sed -i 's|videoUrl?.let { Text(.*|videoUrl?.let { url -> androidx.compose.ui.viewinterop.AndroidView(factory = { c -> android.widget.VideoView(c).apply { setMediaController(android.widget.MediaController(c)); setOnPreparedListener { start() }; setVideoPath(url) } }, modifier = Modifier.fillMaxWidth().height(240.dp)) }|' android/app/src/main/java/com/verom/ai/MainActivity.kt
       - name: Samakan versi Java
         run: |
           f=android/app/build.gradle.kts
