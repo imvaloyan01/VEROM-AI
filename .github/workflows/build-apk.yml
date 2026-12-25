@@ -14,6 +14,20 @@ jobs:
       - name: Pemutar video
         run: |
           sed -i 's|videoUrl?.let { Text(.*|videoUrl?.let { url -> androidx.compose.ui.viewinterop.AndroidView(factory = { c -> android.widget.VideoView(c).apply { setMediaController(android.widget.MediaController(c)); setOnPreparedListener { start() }; setVideoPath(url) } }, modifier = Modifier.fillMaxWidth().height(240.dp)) }|' android/app/src/main/java/com/verom/ai/MainActivity.kt
+      - name: Tampilan dan ikon
+        run: |
+          k=android/app/src/main/java/com/verom/ai/MainActivity.kt
+          sed -i 's|MaterialTheme {$|MaterialTheme(colorScheme = darkColorScheme(primary = androidx.compose.ui.graphics.Color(0xFFFFA24A))) {|' $k
+          sed -i 's|"2D Animation Generator"|"Bikin animasimu"|; s|"Mode awal: demo render.*",$|"Tulis per baris, contoh: Kucing: Halo!  lalu  Anjing: Hai!",|' $k
+          mkdir -p android/app/src/main/res/drawable
+          cat > android/app/src/main/res/drawable/icon.xml <<'XML'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+            <path android:fillColor="#1B2450" android:pathData="M0,0h48v48h-48z"/>
+            <path android:fillColor="#F5A046" android:pathData="M9,22L11,6L21,14Q24,13 27,14L37,6L39,22Q44,40 24,41Q4,40 9,22Z"/>
+            <path android:fillColor="#3C2314" android:pathData="M17,22a2.5,3.5 0,1 0,0.1 0ZM31,22a2.5,3.5 0,1 0,0.1 0ZM21,31h6l-3,3Z"/>
+          </vector>
+          XML
+          sed -i 's|<application |<application android:icon="@drawable/icon" |' android/app/src/main/AndroidManifest.xml
       - name: Samakan versi Java
         run: |
           f=android/app/build.gradle.kts
