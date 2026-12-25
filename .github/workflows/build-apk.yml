@@ -9,6 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Ekstrak ZIP
         run: unzip -o VEROM_AI_Android_Hybrid_Starter.zip
+      - name: Pakai server di HP
+        run: sed -i 's#10.0.2.2#127.0.0.1#' android/app/build.gradle.kts
       - name: Samakan versi Java
         run: |
           f=android/app/build.gradle.kts
